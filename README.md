@@ -27,3 +27,11 @@ The [DEAM](https://cvml.unige.ch/databases/DEAM/) dataset consists of 1802 excer
 LARA-Gen removed vocal music from DEAM and created a dataset of 986 continuous valence-arousal annotations by extracting 30-second clips starting at the 15-second mark of each track. This dataset, located at **`data/testset_mead_subset.jsonl`, can be used to evaluate a model's ability to generate music corresponding to continuous emotional values input.
 
 You can download the [DEAM](https://cvml.unige.ch/databases/DEAM/) dataset and run the `MEAD_preprocess.py` script to quickly create the test set.
+
+
+# Acknowledgements
+
+We would like to express our gratitude to the following projects and their contributors, from which we have borrowed code or drawn inspiration:
+
+- **[AudioCraft](https://github.com/facebookresearch/audiocraft)**
+- **[Marble](https://github.com/a43992899/MARBLE)**
