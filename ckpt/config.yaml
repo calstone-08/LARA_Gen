@@ -1,0 +1,128 @@
+var_resolve: false #
+loss_mode: 'ccc' #[mse,ccc]
+zscore_path: 'ckpt/zscore.json'
+
+
+
+dataset:
+  dataset: EMO
+  use_general_dataloader: true
+  input_type: feature # [audio, feature]
+  input_dir: /nas-wulanchabu/jiahao.mei/data/ttm/EmotionMusicDatasets/${name}/mert_feature 
+  metadata_dir: data/${name}/meta_30s.jsonl 
+  test_set: '/nas-wulanchabu/jiahao.mei/code/MARBLE-Benchmark/data/emo_all/balanced_test_set.jsonl' 
+  pre_extract:
+    accelerator: gpu
+    audio_dir: /nas-wulanchabu/jiahao.mei/data/ttm/EmotionMusicDatasets/${name}
+    output_dir: /nas-wulanchabu/jiahao.mei/data/ttm/EmotionMusicDatasets/${name}/mert_feature
+    keep_folder_structure: true
+    overwrite: true
+
+    audio_loader:
+      is_mono: true
+      is_normalize: false  # min-max normalization
+      start: 0
+      crop_to_length_in_sec: null # null means no crop
+      crop_to_length_in_sample_points: null
+      crop_randomly: false
+      sliding_window_size_in_sec: 5 
+      sliding_window_overlap_in_percent: 0.0
+      discard_seconds: 4.5
+
+    feature_extractor:
+      pretrain:
+        name: MERT-v1-95M
+        pre_trained_model_type: hubert
+        pre_trained_folder: null
+        token_rate: 75
+        target_sr: 24000
+        num_features: 768
+        n_tranformer_layer: 12
+        processor_normalize: true
+        huggingface_model_name: m-a-p/MERT-v1-95M
+      force_half: false
+      layer: null # null means save features from all layers
+      reduction: mean # [mean, max, min, none]
+
+
+
+
+
+model:    
+  downstream_structure:
+    components:
+      - name: feature_selector
+        layer: 5 # [all, 0, 1, 2, ..., $n_tranformer_layer]
+        # weighted sum is only effective when layer is set to all
+        normalized_weight_sum: true
+
+      - name: mlp
+        hidden_layer_sizes: [512, 256, 128]
+        # hidden_layer_sizes: [512]
+        dropout_p: 0.2
+        num_outputs: 2 # VALENCE, AROUSAL
+
+
+trainer: 
+  # pytorch lightning trainer args
+  # auto_lr_find: false
+  accelerator: gpu
+  devices: 1
+  strategy: auto # [null, ddp]
+  precision: 16
+  accumulate_grad_batches: 1
+  fast_dev_run: false
+  log_every_n_steps: 50
+  max_epochs: 1000
+
+  # custom args
+  seed: 1234
+  eval_only: true 
+  paradigm: probe # [probe, finetune]
+
+
+dataloader:
+  num_workers: 1
+  batch_size:
+    train: 64
+    valid: 64
+    test: 64
+
+
+optimizer:
+  name: torch.optim.Adam
+  l2_weight_decay: 0.1
+  lr: 1e-4
+
+
+
+scheduler:
+  lr_scheduler_patience: 5
+  earlystop_patience: 20
+  # lr_scheduler_patience: 2
+  # earlystop_patience: 100
+
+
+loss:
+  loss_weight: null
+
+
+logger:
+  wandb_off: true # turn off wandb
+  wandb_proj_name: Eval_EMO_probing
+  wandb_run_name: EMO_MERT-v1-95M-${name}_512_256_128_1e-4 # 
+  wandb_dir: data
+  wandb_sweep: false
+  monitor: valid_r2
+
+
+
+
+# hp_search:
+#   enable: false
+#   framework: ray
+#   technique: grid_search # [grid_search, random_search, bayesian_optimization, hyperband, asha]
+#   search_list: 
+#     - name: lr
+#       space: [1e-2, 5e-3, 1e-3, 5e-4, 1e-4]
+
