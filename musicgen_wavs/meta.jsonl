@@ -1,0 +1,32 @@
+{"id": 0, "seed": 1234, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0000_seed1234.wav", "sr": 32000, "duration": 8.0}
+{"id": 1, "seed": 1235, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0001_seed1235.wav", "sr": 32000, "duration": 8.0}
+{"id": 2, "seed": 1236, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0002_seed1236.wav", "sr": 32000, "duration": 8.0}
+{"id": 3, "seed": 1237, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0003_seed1237.wav", "sr": 32000, "duration": 8.0}
+{"id": 4, "seed": 1238, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0004_seed1238.wav", "sr": 32000, "duration": 8.0}
+{"id": 5, "seed": 1239, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0005_seed1239.wav", "sr": 32000, "duration": 8.0}
+{"id": 6, "seed": 1240, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0006_seed1240.wav", "sr": 32000, "duration": 8.0}
+{"id": 7, "seed": 1241, "prompt": "happy rock, upbeat, bright", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0007_seed1241.wav", "sr": 32000, "duration": 8.0}
+{"id": 8, "seed": 1242, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0008_seed1242.wav", "sr": 32000, "duration": 8.0}
+{"id": 9, "seed": 1243, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0009_seed1243.wav", "sr": 32000, "duration": 8.0}
+{"id": 10, "seed": 1244, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0010_seed1244.wav", "sr": 32000, "duration": 8.0}
+{"id": 11, "seed": 1245, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0011_seed1245.wav", "sr": 32000, "duration": 8.0}
+{"id": 12, "seed": 1246, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0012_seed1246.wav", "sr": 32000, "duration": 8.0}
+{"id": 13, "seed": 1247, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0013_seed1247.wav", "sr": 32000, "duration": 8.0}
+{"id": 14, "seed": 1248, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0014_seed1248.wav", "sr": 32000, "duration": 8.0}
+{"id": 15, "seed": 1249, "prompt": "sad piano ballad, slow, melancholic", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0015_seed1249.wav", "sr": 32000, "duration": 8.0}
+{"id": 16, "seed": 1250, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0016_seed1250.wav", "sr": 32000, "duration": 8.0}
+{"id": 17, "seed": 1251, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0017_seed1251.wav", "sr": 32000, "duration": 8.0}
+{"id": 18, "seed": 1252, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0018_seed1252.wav", "sr": 32000, "duration": 8.0}
+{"id": 19, "seed": 1253, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0019_seed1253.wav", "sr": 32000, "duration": 8.0}
+{"id": 20, "seed": 1254, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0020_seed1254.wav", "sr": 32000, "duration": 8.0}
+{"id": 21, "seed": 1255, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0021_seed1255.wav", "sr": 32000, "duration": 8.0}
+{"id": 22, "seed": 1256, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0022_seed1256.wav", "sr": 32000, "duration": 8.0}
+{"id": 23, "seed": 1257, "prompt": "calm ambient, soft pads, relaxing", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0023_seed1257.wav", "sr": 32000, "duration": 8.0}
+{"id": 24, "seed": 1258, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0024_seed1258.wav", "sr": 32000, "duration": 8.0}
+{"id": 25, "seed": 1259, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0025_seed1259.wav", "sr": 32000, "duration": 8.0}
+{"id": 26, "seed": 1260, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0026_seed1260.wav", "sr": 32000, "duration": 8.0}
+{"id": 27, "seed": 1261, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0027_seed1261.wav", "sr": 32000, "duration": 8.0}
+{"id": 28, "seed": 1262, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0028_seed1262.wav", "sr": 32000, "duration": 8.0}
+{"id": 29, "seed": 1263, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0029_seed1263.wav", "sr": 32000, "duration": 8.0}
+{"id": 30, "seed": 1264, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0030_seed1264.wav", "sr": 32000, "duration": 8.0}
+{"id": 31, "seed": 1265, "prompt": "energetic EDM, fast tempo, intense", "path": "/home/midor/my_reserch/musicgen_eval/wavs/g0031_seed1265.wav", "sr": 32000, "duration": 8.0}

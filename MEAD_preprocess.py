@@ -4,19 +4,37 @@ import argparse
 import json
 import torchaudio
 from tqdm import tqdm
+import torch
 
 
-def crop_audio(input_path, output_path, start_sec=15, duration_sec=30):
+def crop_audio(input_path, output_path, start_sec=15, duration_sec=30, target_sr=24000):
     """
-    Load audio, crop from start_sec for duration_sec seconds, and save to output_path.
+    Load audio, resample to target_sr, crop [start_sec, start_sec+duration_sec),
+    pad with zeros if shorter, and save.
     """
     waveform, sr = torchaudio.load(input_path)
+
+    # resample to target_sr
+    if sr != target_sr:
+        waveform = torchaudio.transforms.Resample(sr, target_sr)(waveform)
+        sr = target_sr
+
     start_sample = int(start_sec * sr)
-    end_sample = start_sample + int(duration_sec * sr)
-    end_sample = min(end_sample, waveform.size(1))  # avoid overflow
-    cropped = waveform[:, start_sample:end_sample]
+    target_len = int(duration_sec * sr)
+
+    if start_sample >= waveform.size(1):
+        cropped = waveform.new_zeros((waveform.size(0), target_len))
+    else:
+        end_sample = start_sample + target_len
+        cropped = waveform[:, start_sample:min(end_sample, waveform.size(1))]
+        if cropped.size(1) < target_len:
+            pad = target_len - cropped.size(1)
+            cropped = torch.nn.functional.pad(cropped, (0, pad))
+
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     torchaudio.save(output_path, cropped, sr)
+
+
 
 
 def process_dataset(

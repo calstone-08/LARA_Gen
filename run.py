@@ -8,8 +8,14 @@ import torchaudio
 from emo_predictor.emo_prober import EMOProber
 from utils.config_utils import load_config
 
+from pathlib import Path
+import argparse
 
-
+def parse_args():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--audio_dir", type=str, default="musicgen_wavs")
+    ap.add_argument("--glob", type=str, default="*.wav")
+    return ap.parse_args()
 
 def main(config_file, audio_paths=None, audio_tensors=None, de_zscore=False):
     cfg = load_config(config_file, namespace=True)
@@ -48,11 +54,21 @@ def main(config_file, audio_paths=None, audio_tensors=None, de_zscore=False):
 
 if __name__ == "__main__":
     config_path = 'ckpt/config.yaml'
+    args = parse_args()
+    
+    base = Path(__file__).resolve().parent 
+    audio_dir = (base / args.audio_dir).resolve()
+    audio_paths = sorted(str(p) for p in audio_dir.glob(args.glob))
+
+    print(f"audio_dir={audio_dir}")
+    print(f"Found {len(audio_paths)} files")
+
     #The duration of each audio file in a batch must be the same and longer than 5 seconds during inference.
+    """
     audio_paths = [
-        "egs/eg1.mp3",
-        "egs/eg2.mp3",
+        "musicgen_wavs/g0000_seed1234.wav",
     ]
+    """
     
     #audio path input
     main(config_path, audio_paths=audio_paths, de_zscore=True)

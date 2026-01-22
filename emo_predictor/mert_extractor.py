@@ -111,10 +111,40 @@ class MertExtractor:
         """
         try:
             wav_chunks = self._process_audio(audio_path=audio_path,audio_tensor=audio_tensor)
-         
+            """
+            print("feature_extractor:", type(self.feature_extractor))
+            print("has .config ?", hasattr(self.feature_extractor, "config"))
+            print("dir(feature_extractor) sample:", [x for x in dir(self.feature_extractor) if "config" in x or "model" in x or "hidden" in x][:50])
+
+            print("has self.model ?", hasattr(self, "model"))
+            if hasattr(self, "model"):
+                print("self.model type:", type(self.model))
+                print("self.model has config?", hasattr(self.model, "config"))
+                if hasattr(self.model, "config"):
+                    print("self.model.config.hidden_size:", getattr(self.model.config, "hidden_size", None))
+            """
             if not wav_chunks:
                 return torch.empty(13, 0, self.feature_extractor.config['hidden_size'])
             wavs_tensor=torch.stack(wav_chunks).squeeze()#[bs,sr*t]
+
+            if wavs_tensor.ndim == 3:
+            # (B, T, C) など -> とりあえずバッチ潰す
+                wavs_tensor = wavs_tensor.squeeze(0)
+
+            if wavs_tensor.ndim == 2:
+                # (C, T) か (T, C) を判定して mono にする
+                if wavs_tensor.shape[0] in (1, 2) and wavs_tensor.shape[1] > wavs_tensor.shape[0]:
+                    # (C, T)
+                    wavs_tensor = wavs_tensor.mean(dim=0)  # -> (T,)
+                else:
+                    # (T, C)
+                    wavs_tensor = wavs_tensor.mean(dim=1)  # -> (T,)
+
+
+            # 最終的に (T,) -> (1, T)
+            wavs_tensor = wavs_tensor.squeeze()
+            wavs_tensor = wavs_tensor.unsqueeze(0)
+
             features = self.feature_extractor(wavs_tensor, layer=None, reduction='mean') # [13,seq,768]
             return features
 
