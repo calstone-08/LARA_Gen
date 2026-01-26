@@ -56,6 +56,18 @@ class MertExtractor:
             force_half=config.dataset.pre_extract.feature_extractor.force_half,
             processor_normalize=config.dataset.pre_extract.feature_extractor.pretrain.processor_normalize,
         )
+        if not hasattr(self, "_dbg_once"):
+            self._dbg_once = True
+            fe = self.feature_extractor
+            # print("[DBG] feature_extractor type:", type(fe))
+            # print("[DBG] has config:", hasattr(fe, "config"))
+            # print("[DBG] has cfg:", hasattr(fe, "cfg"))
+            for a in ("model", "hubert", "net", "encoder"):
+                m = getattr(fe, a, None)
+                # if m is not None:
+                    # print(f"[DBG] has {a}.config:", hasattr(m, "config"))
+            # print("[DBG] hidden_size resolved:", self._get_hidden_size())
+
         self.feature_extractor.to(self.device)
         self.feature_extractor.eval()
 
@@ -124,7 +136,7 @@ class MertExtractor:
                     print("self.model.config.hidden_size:", getattr(self.model.config, "hidden_size", None))
             """
             if not wav_chunks:
-                return torch.empty(13, 0, self.feature_extractor.config['hidden_size'])
+                return torch.empty(13, 0, self._get_hidden_size)
             wavs_tensor=torch.stack(wav_chunks).squeeze()#[bs,sr*t]
 
             if wavs_tensor.ndim == 3:
@@ -174,7 +186,7 @@ class MertExtractor:
         except Exception as e:
             print(f"Could not process {audio_path}: {e}")
             # Return an empty tensor on failure
-            return torch.empty(13, 0, self.feature_extractor.config['hidden_size'])
+            return torch.empty(13, 0, self._get_hidden_size())
 
     @torch.no_grad()
     def extract_batch(self, audio_paths: list[str]=None,audio_tensors=None, select_layer: int = 5) -> torch.Tensor:
@@ -213,7 +225,7 @@ class MertExtractor:
 
         except Exception as e:
             print(f"Could not process batch: {e}")
-            return torch.empty(len(audio_paths), 0, self.feature_extractor.config['hidden_size'])
+            return torch.empty(len(audio_paths), 0, self._get_hidden_size())
 
     def collate(self, batch_tensor: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         """
@@ -240,6 +252,65 @@ class MertExtractor:
         index = torch.arange(n, device=batch_tensor.device).repeat_interleave(seq)
         
         return x, index
+    
+    def _get_hidden_size(self) -> int:
+        fe = self.feature_extractor
+
+        # 1) fe.config が dict / オブジェクト両対応
+        cfg = getattr(fe, "config", None)
+        if cfg is not None:
+            if isinstance(cfg, dict):
+                if "hidden_size" in cfg:
+                    return int(cfg["hidden_size"])
+                if "encoder_embed_dim" in cfg:
+                    return int(cfg["encoder_embed_dim"])
+            else:
+                if hasattr(cfg, "hidden_size"):
+                    return int(cfg.hidden_size)
+                if hasattr(cfg, "encoder_embed_dim"):
+                    return int(cfg.encoder_embed_dim)
+        # 2) fe.cfg (fairseq/s3prl系でありがち)
+        cfg = getattr(fe, "cfg", None)
+        if cfg is not None:
+            if isinstance(cfg, dict):
+                if "hidden_size" in cfg:
+                    return int(cfg["hidden_size"])
+                if "encoder_embed_dim" in cfg:
+                    return int(cfg["encoder_embed_dim"])
+            else:
+                if hasattr(cfg, "hidden_size"):
+                    return int(cfg.hidden_size)
+                if hasattr(cfg, "encoder_embed_dim"):
+                    return int(cfg.encoder_embed_dim)
+            if hasattr(cfg, "hidden_size"):
+                return int(cfg.hidden_size)
+            if hasattr(cfg, "encoder_embed_dim"):
+                return int(cfg.encoder_embed_dim)
+
+        # 3) 内部に本体モデルがぶら下がってるパターン
+        for attr in ("model", "hubert", "net", "encoder"):
+            m = getattr(fe, attr, None)
+            if m is None:
+                continue
+            mc = getattr(m, "config", None)
+            if mc is None:
+                continue
+            if isinstance(mc, dict):
+                if "hidden_size" in mc:
+                    return int(mc["hidden_size"])
+                if "encoder_embed_dim" in mc:
+                    return int(mc["encoder_embed_dim"])
+            else:
+                if hasattr(mc, "hidden_size"):
+                    return int(mc.hidden_size)
+                if hasattr(mc, "encoder_embed_dim"):
+                    return int(mc.encoder_embed_dim)
+        # 4) 最後の保険：MERT/HuBERT 系の典型値
+        # ここに来るなら実装の想定とズレてるので、一旦 768 で落とさず進める
+        # print("[DBG]Zureteru")
+        return 768
+        
+
 
 
 # --- Example Usage ---

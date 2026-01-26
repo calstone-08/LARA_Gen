@@ -170,6 +170,8 @@ class HuBERTFeature(AudioBERTFeature):
             for param in self.model.parameters():
                 param.requires_grad = False
 
+    
+
 
 class Data2vecFeature(AudioBERTFeature):
     def __init__(

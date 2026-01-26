@@ -760,6 +760,13 @@ class EMOProber(ProberForBertUtterCLS):
         """
         self.eval()
         with torch.no_grad():
+            x = x.to(next(self.parameters()).device)
+            if not hasattr(self, "_dbg_dev_once"):
+                self._dbg_dev_once = True
+                # print("[DBG] model device:", next(self.parameters()).device)
+                # print("[DBG] x device:", x.device)
+                # print("[DBG] x shape:", tuple(x.shape))
+
             y_pred = self(x)  # shape: [n*t, 2]
             if scatter_mean:
                 # 对每个音频的5s片段进行平均，得到每条音频的预测
@@ -817,6 +824,9 @@ class EMOProber(ProberForBertUtterCLS):
         """
         audio_tensors:torch.Tensor [bs,ch,sr*t]
         """
+        self.eval()
+        device = next(self.parameters()).device
+
         flatten_features, index = self.extract_mert_features(
             audio_paths=audio_paths, audio_tensors=audio_tensors
         )
